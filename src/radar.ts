@@ -184,7 +184,10 @@ function resetView() {
 
 async function readDay(selected: string): Promise<Snapshot> {
   if (latest && selected === latest.date) return latest;
-  const response = await fetch('/radar/data/' + (selected || 'latest') + '.json');
+  // Pages 会缓存 JSON 十分钟，刷新页面时向服务器确认最新榜单是否已变更。
+  const response = await fetch('/radar/data/' + (selected || 'latest') + '.json', {
+    cache: selected ? 'default' : 'no-cache',
+  });
   if (!response.ok) throw new Error(response.statusText);
   const data = await response.json();
   if (!selected) {
