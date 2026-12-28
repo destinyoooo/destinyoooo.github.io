@@ -86,10 +86,7 @@ const latestPosts = (await articlesByPublication(Astro.params.lang)).slice(0, 3)
     letter-spacing: .07em;
   }
   :global(:lang(en)).fields { font-size: clamp(14px, 1.28vw, 23px); word-spacing: 0; letter-spacing: 0; }
-  .section-block {
-    --article-size: clamp(17px, 1.55vw, 26px);
-    --resource-size: clamp(15px, 1.22vw, 20px);
-  }
+  .section-block { --resource-size: clamp(15px, 1.22vw, 20px); }
   .section-heading { font-size: clamp(19px, 1.72vw, 28px); }
   @media (min-width: 801px) and (max-width: 1000px) {
     h1 { font-size: 3.5vw; }
@@ -104,7 +101,6 @@ const latestPosts = (await articlesByPublication(Astro.params.lang)).slice(0, 3)
     .role { font-size: 13px; }
     h1 { font-size: clamp(30px, 8.8vw, 44px); }
     .fields { font-size: clamp(14px, 3.4vw, 16px); word-spacing: .15em; }
-    .section-block { --article-size: 16px; }
     .section-heading { font-size: 18px; }
   }
 </style>
