@@ -34,8 +34,13 @@ const title = section === 'projects' ? (en ? 'Open source' : '开源项目')
 </Layout>
 
 <style>
-  .about { max-width: 680px; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.9; }
-  p { margin: 1em 0; color: var(--muted); }
+  .about { max-width: 38em; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.9; }
+  p {
+    margin: 1em 0;
+    color: var(--muted);
+    word-break: keep-all;
+    text-wrap: balance;
+  }
   h2 { font: bold 1.2em var(--mono); }
   a { display: inline-flex; gap: .3em; align-items: center; color: var(--accent); }
   a:hover { text-decoration: underline; }
