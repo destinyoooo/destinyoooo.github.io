@@ -9,14 +9,17 @@ interface Props {
 const { posts } = Astro.props;
 ---
 <div class="articles">
-  {posts.map(({ title, tags, href, date }) => (
-    <div class="article-row">
-      <a href={href}>{title}</a>
-      <ArticleTags tags={tags} />
-      <time datetime={date.toISOString().slice(0, 10)}>{date.toISOString().slice(5, 10).replace('-', '.')}</time>
-      <ArrowRight stroke-width={1.6} />
-    </div>
-  ))}
+  {posts.map(({ title, tags, href, published }) => {
+    const publishedDate = published.toISOString().slice(0, 10);
+    return (
+      <div class="article-row">
+        <a href={href}>{title}</a>
+        <ArticleTags tags={tags} />
+        <time datetime={publishedDate}>{publishedDate.slice(5).replace('-', '.')}</time>
+        <ArrowRight stroke-width={1.6} />
+      </div>
+    );
+  })}
 </div>
 
 <style>

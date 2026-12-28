@@ -12,6 +12,7 @@ const posts = defineCollection({
     tag: z.union([z.string(), z.array(z.string()).min(1)]),
   }).transform(({ tag, ...data }) => ({
     ...data,
+    published: data.published ?? data.date,
     tags: Array.isArray(tag) ? tag : [tag],
   })),
 });

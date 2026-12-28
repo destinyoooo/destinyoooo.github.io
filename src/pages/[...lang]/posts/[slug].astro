@@ -20,7 +20,9 @@ export async function getStaticPaths() {
 
 const { post, translated } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, date, tags } = post.data;
+const { title, description, date, published, tags } = post.data;
+const writtenDate = date.toISOString().slice(0, 10);
+const publishedDate = published.toISOString().slice(0, 10);
 const en = Astro.params.lang === 'en';
 const toc = headings.filter(heading => heading.depth === 2);
 ---
@@ -32,7 +34,10 @@ const toc = headings.filter(heading => heading.depth === 2);
       </a>
       <h1>{title}</h1>
       <div class="meta">
-        <time>{date.toISOString().slice(0, 10)}</time>
+        {writtenDate !== publishedDate && (
+          <span>{en ? 'Written' : '编写于'} <time datetime={writtenDate}>{writtenDate}</time></span>
+        )}
+        <span>{en ? 'Published' : '发布于'} <time datetime={publishedDate}>{publishedDate}</time></span>
         <ArticleTags tags={tags} />
       </div>
       <div
