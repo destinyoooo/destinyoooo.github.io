@@ -1,0 +1,103 @@
+---
+import { FileText, ArrowUpRight, Layers } from '@lucide/astro';
+import Layout from '../../Layout.astro';
+import ServerStack from '../../components/ServerStack.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import Resources from '../../components/Resources.astro';
+import { articles, languagePaths } from '../../site';
+
+export const getStaticPaths = languagePaths;
+
+const en = Astro.params.lang === 'en';
+const posts = await articles(Astro.params.lang);
+---
+<Layout>
+  <section class="intro">
+    <div class="bio">
+      <p class="role">{en ? 'BACKEND ENGINEER' : '后端工程师'}</p>
+      <h1>{en ? "Hi, I'm" : '你好，我是'}<br /><span>destinyoooo</span></h1>
+      <p class="fields">{en ? 'Backend · Cloud Native · Data Engineering' : '后端开发 · 云原生 · 数据工程'}</p>
+    </div>
+    <ServerStack />
+  </section>
+  <section class="section-block">
+    <h2 class="section-heading">
+      <FileText />{en ? 'Latest articles' : '最新文章'}
+      <a href={en ? '/en/posts/' : '/posts/'}>{en ? 'All articles' : '全部文章'} <ArrowUpRight /></a>
+    </h2>
+    <ArticleList posts={posts.slice(0, 3)} />
+  </section>
+  <section class="section-block">
+    <h2 class="section-heading"><Layers />{en ? 'Projects & tools' : '项目与工具'}</h2>
+    <Resources />
+  </section>
+</Layout>
+
+<style>
+  .intro {
+    position: relative;
+    padding: 2.5% 1.6% 1%;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 2.62;
+    min-height: 318px;
+  }
+  .bio { position: relative; z-index: 1; }
+  .role {
+    display: flex;
+    align-items: center;
+    gap: .9em;
+    letter-spacing: .14em;
+    font: clamp(15px, 1.42vw, 25px) var(--mono);
+    color: var(--accent);
+  }
+  .role::before {
+    content: "";
+    background: currentColor;
+    border-radius: 50%;
+    width: .52em;
+    height: .52em;
+  }
+  h1 {
+    margin: .45em 0 .25em;
+    font-size: clamp(42px, 4.65vw, 88px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+  h1 span { font-family: var(--mono); letter-spacing: -.025em; color: var(--accent); }
+  h1 span::after {
+    content: "";
+    display: inline-block;
+    height: .88em;
+    width: 3px;
+    margin-left: .1em;
+    vertical-align: -.1em;
+    background: currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    h1 span::after { animation: caret 1.4s ease-in-out infinite; }
+    @keyframes caret { 50% { opacity: .15; } }
+  }
+  .fields {
+    word-spacing: .44em;
+    font-size: clamp(16px, 1.55vw, 28px);
+    letter-spacing: .07em;
+  }
+  :global(:lang(en)).fields { font-size: clamp(14px, 1.28vw, 23px); word-spacing: 0; letter-spacing: 0; }
+  @media (min-width: 801px) and (max-width: 1000px) {
+    h1 { font-size: 4.3vw; }
+    .fields { word-spacing: .1em; letter-spacing: 0; }
+  }
+  @media (max-width: 800px) {
+    .intro { min-height: 258px; padding: 0; }
+    h1 { font-size: 5.35vw; }
+  }
+  @media (max-width: 650px) {
+    .intro { flex-direction: column; aspect-ratio: auto; padding-top: 2rem; align-items: start; }
+    .role { font-size: 13px; }
+    h1 { font-size: clamp(36px, 10.9vw, 54px); }
+    .fields { font-size: clamp(14px, 4vw, 18px); word-spacing: .15em; }
+  }
+</style>

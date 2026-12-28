@@ -1,0 +1,42 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Layout from '../../Layout.astro';
+import Resources from '../../components/Resources.astro';
+import { github, languagePaths } from '../../site';
+
+export function getStaticPaths() {
+  return languagePaths().flatMap(({ params }) =>
+    ['projects', 'tools', 'about'].map(section => ({ params: { ...params, section } }))
+  );
+}
+
+const { lang, section } = Astro.params;
+const en = lang === 'en';
+const title = section === 'projects' ? (en ? 'Open source' : '开源项目')
+  : section === 'tools' ? (en ? 'Tools' : '实用工具') : (en ? 'About me' : '关于我');
+---
+<Layout title={title}>
+  <section class="page">
+    <h1>{title}</h1>
+    {section === 'about' ? (
+      <div class="about">
+        <h2>{en ? "Hi, I'm destinyoooo." : '你好，我是 destinyoooo。'}</h2>
+        <p>{en
+          ? 'I build backend services, cloud native systems and data warehouses. I also explore DevOps and AI apps.'
+          : '我关注后端开发、云原生架构和数据仓库，也在探索 DevOps 与 AI 应用开发。'}</p>
+        <p>{en
+          ? 'Here you can find my engineering notes, open source projects and tools I use day to day.'
+          : '这里收录我的工程笔记、开源项目和日常使用的小工具。'}</p>
+        <a href={github}>GitHub <ArrowUpRight /></a>
+      </div>
+    ) : <Resources section={section} />}
+  </section>
+</Layout>
+
+<style>
+  .about { max-width: 680px; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.9; }
+  p { margin: 1em 0; color: var(--muted); }
+  h2 { font: bold 1.2em var(--mono); }
+  a { display: inline-flex; gap: .3em; align-items: center; color: var(--accent); }
+  a:hover { text-decoration: underline; }
+</style>

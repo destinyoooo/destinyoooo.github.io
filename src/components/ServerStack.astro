@@ -1,0 +1,125 @@
+---
+const wires = [
+  'M98 202 195 245 242 224',
+  'M160 109 160 168 221 195',
+  'M108 333 200 293 250 315',
+  'M545 117 483 144 483 200 440 219',
+  'M586 217 506 251 506 277 459 297',
+  'M546 308 517 321 486 321 434 343',
+  'M445 397 395 375 395 340',
+];
+---
+<svg class="stack" viewBox="0 0 680 440" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="96" height="42" patternUnits="userSpaceOnUse">
+      <path d="m0 0 96 42M96 0 0 42" stroke="currentColor" stroke-width=".65" />
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".22" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="vignette">
+      <ellipse cx="340" cy="240" rx="366" ry="225" fill="url(#fade)" />
+    </mask>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2=".45">
+      <stop stop-color="#183234"/>
+      <stop offset=".14" stop-color="#3e6968"/>
+      <stop offset=".42" stop-color="#172932"/>
+      <stop offset=".83" stop-color="#0c171c"/>
+      <stop offset="1" stop-color="#355356"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#2a464b"/>
+      <stop offset=".08" stop-color="#0f2025"/>
+      <stop offset=".45" stop-color="#21383e"/>
+      <stop offset=".5" stop-color="#366563"/>
+      <stop offset=".53" stop-color="#243d43"/>
+      <stop offset=".9" stop-color="#0b181f"/>
+      <stop offset="1" stop-color="#25474b"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#dcfff6"/>
+      <stop offset=".32" stop-color="#83d4c2"/>
+      <stop offset=".52" stop-color="#b8ffdc"/>
+      <stop offset=".8" stop-color="#ecfff6"/>
+      <stop offset="1" stop-color="#61f5ae"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.25" fill="#95ffc7"/>
+      <circle cx="11" cy="10" r="1.25" fill="#95ffc7"/>
+    </pattern>
+    <marker id="node" markerWidth="10" markerHeight="10" refX="5" refY="5">
+      <circle cx="5" cy="5" r="3.3" fill="var(--accent)" />
+    </marker>
+    <path id="plate" d="M0 0 128 55 0 110 -128 55Z" />
+    <g id="rack" stroke="url(#rim)" stroke-linejoin="round">
+      <path d="M-128 55v38L0 148l128-55V55" fill="url(#metal)" />
+      <use href="#plate" fill="url(#glass)" />
+      <path d="M0 110v38M-121 66v21L-7 137M121 66v21L7 137" opacity=".55"/>
+      <path d="m-110 73 34 15m-34-9 34 15m-34-9 34 15M110 73 76 88m34-9L76 94m34-9L76 100" />
+      <g fill="#80ffc1" stroke="none" class="led">
+        <circle cx="20" cy="119" r="2.2"/><circle cx="30" cy="114.7" r="2.2"/><circle cx="40" cy="110.4" r="2.2"/>
+      </g>
+    </g>
+    <g id="tray" stroke="url(#rim)" stroke-linejoin="round">
+      <path d="M-128 55v23L0 133l128-55V55Z" fill="url(#metal)" />
+      <use href="#plate" fill="url(#glass)" />
+      <use href="#plate" fill="url(#dots)" opacity=".58" transform="translate(0 5) scale(.91)"/>
+      <path d="M0 110v23m-124-74 124 53 124-53M-100 77l26 11v6l-26-11Zm200 0L74 88v6l26-11Z"/>
+    </g>
+    <path id="pins" d="M-28-39v-11m8 11v-11m8 11v-11m8 11v-11m8 11v-11m8 11v-11m8 11v-11m8 11v-11" />
+  </defs>
+
+  <rect width="680" height="440" fill="url(#grid)" mask="url(#vignette)" opacity=".29"/>
+  <g stroke="currentColor" stroke-width=".9" opacity=".66" stroke-dasharray="4 4">
+    <path d="M340 67v282m-127-250v255m254-250v265M340 50l151 65v213l-151 65-151-65V115Z" />
+    <path d="M190 279l150-64 150 64M340 385v36M284 364l-65 28"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" marker-start="url(#node)">
+    {wires.map(d => <path d={d} />)}
+  </g>
+  <g transform="translate(340 78)">
+    <use href="#tray" y="190"/>
+    <use href="#rack" y="125"/>
+    <use href="#rack" y="61"/>
+    <g class="lid">
+      <use href="#tray" />
+      <g transform="translate(0 55) scale(1 .43) rotate(45)" stroke="#9effcb" stroke-width="1.6">
+        {[0,90,180,270].map(angle => <use href="#pins" transform={'rotate(' + angle + ')'} />)}
+        <rect x="-38" y="-38" width="76" height="76" fill="#101f27"/>
+        <rect x="-26" y="-26" width="52" height="52" fill="url(#glass)"/>
+        <path d="M-21 20h42V-20" opacity=".45"/>
+        <circle cx="-17" cy="-17" r="2.8" fill="#9effcb"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .stack {
+    width: 58%;
+    position: absolute;
+    right: -1.8%;
+    top: 2rem;
+    height: calc(100% - 2rem);
+    color: #ace7d5;
+    pointer-events: none;
+  }
+  :global([data-theme="light"]) .stack { color: #387c68; }
+  .lid { transition: transform .5s ease; }
+  :global(.intro:hover) .lid { transform: translateY(-9px); }
+  .led { filter: drop-shadow(0 0 4px #62ffb8); }
+  @media (prefers-reduced-motion: no-preference) {
+    .led { animation: blink 3.1s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .36; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.intro:hover) .lid { transform: none; }
+  }
+  @media (max-width: 800px) {
+    .stack { top: 0; height: auto; }
+  }
+  @media (max-width: 650px) {
+    .stack { position: relative; width: min(100%, 380px); right: auto; margin: -.8rem auto 0; }
+  }
+</style>

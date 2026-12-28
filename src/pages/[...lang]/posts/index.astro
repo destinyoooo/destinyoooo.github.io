@@ -1,0 +1,53 @@
+---
+import Layout from '../../../Layout.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import { articles, languagePaths } from '../../../site';
+
+export const getStaticPaths = languagePaths;
+const posts = await articles(Astro.params.lang);
+const en = Astro.params.lang === 'en';
+const title = en ? 'All articles' : '全部文章';
+const tags = new Set(posts.map(post => post.tag));
+const years = new Set(posts.map(post => post.date.getUTCFullYear()));
+---
+<Layout title={title}>
+  <div class="page">
+    <h1>{title}</h1>
+    <div class="filters">
+      <button data-filter="" aria-pressed="true">{en ? 'All' : '全部'}</button>
+      {Array.from(tags, tag => <button data-filter={tag} aria-pressed="false">{tag}</button>)}
+    </div>
+    {Array.from(years, year => (
+      <section>
+        <h2>{year}</h2>
+        <ArticleList posts={posts.filter(post => post.date.getUTCFullYear() === year)} />
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  filters.forEach(button => button.addEventListener('click', () => {
+    const { filter } = button.dataset;
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.querySelectorAll<HTMLElement>('[data-tag]').forEach(link => {
+      link.hidden = Boolean(filter && filter !== link.dataset.tag);
+    });
+  }));
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 16px;
+  }
+  button[aria-pressed="true"] { background: var(--active); border-color: var(--accent); color: var(--accent); }
+  section { margin-top: 42px; }
+  section:not(:has([data-tag]:not([hidden]))) { display: none; }
+  h2 { margin-bottom: .5em; font: bold 1.5rem var(--mono); color: var(--accent); }
+</style>

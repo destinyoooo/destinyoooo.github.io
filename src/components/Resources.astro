@@ -1,0 +1,77 @@
+---
+import { Layers, Boxes, Calculator, ArrowUpRight } from '@lucide/astro';
+import { github } from '../site';
+
+const { section } = Astro.props;
+const en = Astro.params.lang === 'en';
+const links = [
+  {
+    section: 'projects',
+    icon: Layers,
+    name: en ? 'ClickHouse cluster' : 'ClickHouse 集群',
+    description: en ? 'Run a ClickHouse cluster with Docker Compose.' : '用 Docker Compose 搭建 ClickHouse 集群。',
+    href: github + '/docker-compose-clickhouse',
+  },
+  {
+    section: 'projects',
+    icon: Boxes,
+    name: en ? 'KeyDB multi-master' : 'KeyDB 多主集群',
+    description: en ? 'Set up multi-master replication in KeyDB.' : '用 Docker Compose 部署 KeyDB 多主集群。',
+    href: github + '/docker-compose-keydb',
+  },
+  {
+    section: 'tools',
+    icon: Calculator,
+    name: en ? 'Gold converter' : '金价换算',
+    description: en
+      ? 'Convert between USD per troy ounce and CNY per gram. Chinese interface.'
+      : '在美元／盎司与人民币／克之间换算金价。',
+    href: '/goldprice/',
+  },
+].filter(link => !section || link.section === section);
+---
+<div class:list={['resources', { detailed: section }]}>
+  {links.map(({ name, description, href, icon: Icon }) => (
+    <a href={href}>
+      <Icon stroke-width={1.7} />
+      <div>
+        {name}
+        {section && <p>{description}</p>}
+      </div>
+      <ArrowUpRight stroke-width={1.6} />
+    </a>
+  ))}
+</div>
+
+<style>
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.9vw, 34px);
+    margin-top: 1.2rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: .8em;
+    padding: 1em 1.12em;
+    border-radius: 7px;
+    font-size: clamp(16px, 1.53vw, 26px);
+    font-weight: 600;
+    background: linear-gradient(120deg, var(--panel), var(--bg));
+    border: 1px solid var(--edge);
+    transition: border-color .2s, color .2s;
+  }
+  a:hover { border-color: var(--accent); }
+  svg { color: var(--accent); width: 1.4em; height: 1.4em; flex: none; }
+  svg:last-child { color: inherit; margin-left: auto; width: 1.1em; }
+  .detailed { grid-template-columns: 1fr; max-width: 850px; }
+  p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--muted); font-weight: 400; }
+  @media (max-width: 1130px) {
+    a { padding: 1em .7em; gap: .5em; }
+  }
+  @media (max-width: 1000px) {
+    .resources { grid-template-columns: 1fr; margin-top: 1.2rem; }
+    a { padding: 1em; gap: .9em; font-size: 18px; }
+  }
+</style>

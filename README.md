@@ -1,11 +1,56 @@
 # destinyoooo.github.io
 
-个人 GitHub Pages 站点，用来放一些日常会用到的小工具。
+> 当前 · 创建于 2025-11-14 17:21 · 更新于 2026-12-28 15:38（北京时间）
+>
+> 适用于本仓库的 Astro 站点和 `.github/workflows/deploy-pages.yml`。
+
+个人技术博客，收录后端开发、云原生和数据工程文章，以及开源项目与实用工具。
+
+## 目录
+
+- [在线访问](#在线访问)
+- [本地开发](#本地开发)
+- [写文章](#写文章)
+- [金价换算工具](#金价换算工具)
+- [目录结构](#目录结构)
+- [部署](#部署)
 
 ## 在线访问
 
 - 站点首页：[https://destinyoooo.github.io/](https://destinyoooo.github.io/)
 - 金价换算工具：[https://destinyoooo.github.io/goldprice/](https://destinyoooo.github.io/goldprice/)
+
+## 本地开发
+
+使用 Node.js 24 和 npm，在仓库根目录执行以下命令。
+
+```bash
+npm ci
+npm run dev
+```
+
+打开终端显示的本地地址。提交前执行 `npm run check` 和 `npm run build`，再用 `npm run preview` 检查构建结果。
+
+## 写文章
+
+在 `src/posts/zh/` 新建 Markdown 文件。例如 `go-context.md` 对应 `/posts/go-context/`。
+
+```markdown
+---
+title: Go 中的请求超时
+description: 用一个 HTTP 请求介绍超时如何传递。
+date: 2026-12-28
+tag: Go
+---
+
+## 设置超时
+
+在这里写正文。
+```
+
+首页按日期展示最新三篇文章。二级标题生成文章目录，正文参与全文搜索。构建时会发布该目录中的所有文章，包括三篇示例文章。
+
+当前只生成中文站点。要恢复英文版，取消 `src/site.ts` 中 `'en'` 的注释并重新构建。在 `src/posts/en/` 使用同名文件关联译文。
 
 ## 金价换算工具
 
@@ -33,36 +78,18 @@
 
 ```text
 .
-├── index.html              # 站点首页
-├── goldprice/              # 金价换算工具
-│   ├── index.html
-│   ├── styles.css
-│   ├── converter.js
-│   └── app.js
+├── src/
+│   ├── pages/              # 博客路由和金价换算入口
+│   ├── components/         # 首页插图、资源列表、文章列表和搜索
+│   ├── posts/              # Markdown 文章
+│   ├── Layout.astro        # 导航与主题
+│   ├── site.css            # 公共样式
+│   └── site.ts             # 语言与文章列表
+├── public/goldprice/       # 金价换算脚本和样式
 └── .github/workflows/
     └── deploy-pages.yml    # GitHub Pages 自动部署
 ```
 
 ## 部署
 
-本仓库通过 GitHub Actions 部署到 GitHub Pages。
-
-推送到 `main` 分支后，会自动执行：
-
-1. 打包当前仓库静态文件
-2. 上传 Pages artifact
-3. 发布到 [https://destinyoooo.github.io/](https://destinyoooo.github.io/)
-
-## 本地预览
-
-可以直接用浏览器打开 `index.html`，也可以启动一个静态服务：
-
-```bash
-python3 -m http.server 8080
-```
-
-然后访问：
-
-```text
-http://localhost:8080/
-```
+推送到 `main` 分支后，GitHub Actions 执行 `npm ci` 和 `npm run build`，仅将 `dist/` 发布到 GitHub Pages。
