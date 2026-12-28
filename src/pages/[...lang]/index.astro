@@ -9,7 +9,9 @@ import { articles, languagePaths } from '../../site';
 export const getStaticPaths = languagePaths;
 
 const en = Astro.params.lang === 'en';
-const posts = await articles(Astro.params.lang);
+const latestPosts = (await articles(Astro.params.lang))
+  .sort((a, b) => (b.published ?? b.date).getTime() - (a.published ?? a.date).getTime())
+  .slice(0, 3);
 ---
 <Layout>
   <section class="intro">
@@ -25,7 +27,7 @@ const posts = await articles(Astro.params.lang);
       <FileText />{en ? 'Latest articles' : '最新文章'}
       <a href={en ? '/en/posts/' : '/posts/'}>{en ? 'All articles' : '全部文章'} <ArrowUpRight /></a>
     </h2>
-    <ArticleList posts={posts.slice(0, 3)} />
+    <ArticleList posts={latestPosts} />
   </section>
   <section class="section-block">
     <h2 class="section-heading"><Layers />{en ? 'Projects & tools' : '项目与工具'}</h2>
