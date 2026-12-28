@@ -3,6 +3,8 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,27 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24
+
+      - name: Checkout TrendRadar crawler
+        uses: actions/checkout@v4
+        with:
+          repository: sansan0/TrendRadar
+          ref: a0bf3b4e759b1cc60b0605126548309b46d5700f
+          path: .astro/TrendRadar
+          sparse-checkout: trendradar/crawler
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Collect hot topics and refresh history
+        env:
+          PYTHONPATH: .astro/TrendRadar/trendradar/crawler
+        run: |
+          python -m pip install requests==2.33.0
+          python -B -m unittest discover -s scripts
+          python -B scripts/radar.py --restore
 
       - name: Build blog
         run: |

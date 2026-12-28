@@ -1,0 +1,107 @@
+---
+const signals = [
+  [150, 112, 148], [263, 69, 97], [303, 238, 46],
+  [369, 44, 70], [480, 90, 103], [548, 100, 85], [614, 128, 139],
+];
+---
+<svg class="scope" viewBox="0 0 760 360" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="mesh" width="98" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0 98 42M0 42 98 0" stroke="currentColor" stroke-width=".65" />
+    </pattern>
+    <radialGradient id="edge">
+      <stop offset=".2" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="soft">
+      <ellipse cx="380" cy="188" rx="405" ry="184" fill="url(#edge)" />
+    </mask>
+    <radialGradient id="face">
+      <stop stop-color="currentColor" stop-opacity=".16" />
+      <stop offset=".6" stop-color="var(--bg)" stop-opacity=".45" />
+      <stop offset="1" stop-color="currentColor" stop-opacity=".1" />
+    </radialGradient>
+    <linearGradient id="base">
+      <stop stop-color="currentColor" stop-opacity=".25" />
+      <stop offset=".12" stop-color="var(--bg)" />
+      <stop offset=".32" stop-color="currentColor" stop-opacity=".14" />
+      <stop offset=".58" stop-color="var(--bg)" />
+      <stop offset=".86" stop-color="currentColor" stop-opacity=".1" />
+      <stop offset="1" stop-color="currentColor" stop-opacity=".32" />
+    </linearGradient>
+    <radialGradient id="signal">
+      <stop stop-color="currentColor" stop-opacity=".55" />
+      <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+    </radialGradient>
+    <g id="pulse">
+      <circle r="17" fill="url(#signal)" />
+      <circle r="4.2" fill="currentColor" />
+    </g>
+  </defs>
+  <path d="M0 0h760v360H0Z" fill="url(#mesh)" mask="url(#soft)" opacity=".21" />
+  <g transform="translate(386 193)" stroke="currentColor">
+    <ellipse ry="98" rx="222" cy="23" opacity=".48" stroke-dasharray="4 6" />
+    <ellipse ry="98" rx="222" opacity=".75" stroke-dasharray="4 6" />
+    <path d="M-194 0v23a194 84 0 0 0 388 0V0" fill="url(#base)" opacity=".92" />
+    {Array.from({ length: 61 }, (_, i) => {
+      const angle = i * Math.PI / 60;
+      return <path d={`M${194 * Math.cos(angle)} ${84 * Math.sin(angle) + 23}v${i % 5 ? -6 : -14}`} opacity=".85" />;
+    })}
+    <ellipse rx="194" ry="84" fill="url(#face)" stroke-width="1.4" />
+    <path d="M-250 0h500M0-115v235M-175-76 175 76M-175 76 175-76" opacity=".5" stroke-width=".85" />
+    {[48, 96, 144].map(r => <ellipse rx={r} ry={r * 84 / 194} opacity=".82" />)}
+    <g transform="scale(1 .433)">
+      <g class="beam">
+        {Array.from({ length: 46 }, (_, i) => (
+          <path
+            d="M0 0 193 0 193 5Z"
+            transform={`rotate(${i - 77})`}
+            fill="currentColor"
+            stroke="none"
+            opacity={(i / 48) ** 2 * .67}
+          />
+        ))}
+        <path d="M0 0 168-97" stroke-width="2.6" />
+      </g>
+    </g>
+    <path d="M0 107v48M-218-54v124M218-61V69" opacity=".56" stroke-dasharray="4 4" />
+  </g>
+  {signals.map(([x, y, length]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M0 0v${length}`} stroke="currentColor" stroke-dasharray="40 4 3 4 3 4" opacity=".72" />
+      <use href="#pulse" />
+    </g>
+  ))}
+  <use href="#pulse" transform="translate(386 193) scale(1.8 1.2)" />
+  <use href="#pulse" transform="translate(296 167) scale(1.4 1.2)" />
+  <use href="#pulse" transform="translate(478 234) scale(1.4 1.2)" />
+</svg>
+
+<style>
+  .scope {
+    pointer-events: none;
+    color: #69ffbb;
+    position: absolute;
+    top: 3%;
+    right: -1.4%;
+    width: 65%;
+  }
+  :global([data-theme="light"]) .scope { color: var(--accent); }
+  .beam { filter: drop-shadow(0 0 9px currentColor); }
+  @media (prefers-reduced-motion: no-preference) {
+    .beam { animation: sweep 14s linear infinite; }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+  }
+  @media (max-width: 1150px) {
+    .scope { top: auto; bottom: -6%; width: 60%; }
+  }
+  @media (min-width: 801px) and (max-width: 960px) {
+    .scope { bottom: 3%; width: 57%; }
+  }
+  @media (max-width: 800px) {
+    .scope { bottom: auto; top: 12%; width: 57%; }
+  }
+  @media (max-width: 540px) {
+    .scope { top: 7%; right: -4%; width: 60%; }
+  }
+</style>
