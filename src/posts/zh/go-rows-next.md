@@ -2,7 +2,7 @@
 title: Go 的 Rows.Next() 每次都会请求数据库吗？
 description: Rows.Next() 的调用次数不能用来推算网络往返次数。用 MySQL 和 ClickHouse 的实测结果，区分执行查询、读取连接和逐行取值。
 date: 2026-11-10
-published: 2026-12-28
+published: 2026-12-28T16:22:15+08:00
 tag: [Go, MySQL, ClickHouse]
 ---
 

@@ -27,4 +27,8 @@ export async function articlesByPublication(lang?: string) {
   return posts.sort((a, b) => b.published.getTime() - a.published.getTime());
 }
 
+export function formatArticleDate(date: Date) {
+  return date.toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+}
+
 export const github = 'https://github.com/destinyoooo';

@@ -3,7 +3,7 @@ import { ArrowLeft } from '@lucide/astro';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../Layout.astro';
 import ArticleTags from '../../../components/ArticleTags.astro';
-import { languages } from '../../../site';
+import { formatArticleDate, languages } from '../../../site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ id }) => languages.includes(id.split('/')[0]));
@@ -21,8 +21,8 @@ export async function getStaticPaths() {
 const { post, translated } = Astro.props;
 const { Content, headings } = await render(post);
 const { title, description, date, published, tags } = post.data;
-const writtenDate = date.toISOString().slice(0, 10);
-const publishedDate = published.toISOString().slice(0, 10);
+const writtenDate = formatArticleDate(date);
+const publishedDate = formatArticleDate(published);
 const en = Astro.params.lang === 'en';
 const toc = headings.filter(heading => heading.depth === 2);
 ---
