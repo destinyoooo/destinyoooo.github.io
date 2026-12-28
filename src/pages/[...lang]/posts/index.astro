@@ -7,7 +7,7 @@ export const getStaticPaths = languagePaths;
 const posts = await articles(Astro.params.lang);
 const en = Astro.params.lang === 'en';
 const title = en ? 'All articles' : '全部文章';
-const tags = new Set(posts.map(post => post.tag));
+const tags = new Set(posts.flatMap(post => post.tags));
 const years = new Set(posts.map(post => post.date.getUTCFullYear()));
 ---
 <Layout title={title}>
@@ -27,13 +27,28 @@ const years = new Set(posts.map(post => post.date.getUTCFullYear()));
 </Layout>
 
 <script>
-  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  filters.forEach(button => button.addEventListener('click', () => {
-    const { filter } = button.dataset;
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    document.querySelectorAll<HTMLElement>('[data-tag]').forEach(link => {
-      link.hidden = Boolean(filter && filter !== link.dataset.tag);
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const rows = document.querySelectorAll<HTMLElement>('.article-row');
+
+  function filterPosts(tag: string) {
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === tag)));
+    rows.forEach(row => {
+      row.hidden = !!tag && !row.querySelector(`[data-tag="${CSS.escape(tag)}"]`);
     });
+  }
+
+  const url = new URL(location.href);
+  const query = url.searchParams.get('tag')?.toLowerCase();
+  const tagName = query === 'ck' ? 'clickhouse' : query;
+  const selected = filters.find(button => button.dataset.filter?.toLowerCase() === tagName);
+  if (selected) filterPosts(selected.dataset.filter!);
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    const tag = button.dataset.filter!;
+    filterPosts(tag);
+    if (tag) url.searchParams.set('tag', tag);
+    else url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
   }));
 </script>
 
@@ -48,6 +63,6 @@ const years = new Set(posts.map(post => post.date.getUTCFullYear()));
   }
   button[aria-pressed="true"] { background: var(--active); border-color: var(--accent); color: var(--accent); }
   section { margin-top: 42px; }
-  section:not(:has([data-tag]:not([hidden]))) { display: none; }
+  section:not(:has(.article-row:not([hidden]))) { display: none; }
   h2 { margin-bottom: .5em; font: bold 1.5rem var(--mono); color: var(--accent); }
 </style>

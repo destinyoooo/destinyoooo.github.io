@@ -10,11 +10,13 @@ export const GET: APIRoute = async ({ site, params }) => {
     title: en ? 'destinyoooo · Articles' : 'destinyoooo · 技术文章',
     description: en ? 'Backend, cloud native and data engineering' : '后端开发、云原生与数据工程',
     site: new URL(en ? '/en/' : '/', site),
-    items: (await articles(params.lang)).map(({ title, description, href, date }) => ({
-      title,
-      description,
-      link: href,
-      pubDate: date,
-    })),
+    items: (await articles(params.lang))
+      .map(({ title, description, href, date, published }) => ({
+        title,
+        description,
+        link: href,
+        pubDate: published ?? date,
+      }))
+      .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime()),
   });
 };

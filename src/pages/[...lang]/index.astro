@@ -49,7 +49,7 @@ const posts = await articles(Astro.params.lang);
     align-items: center;
     gap: .9em;
     letter-spacing: .14em;
-    font: clamp(15px, 1.42vw, 25px) var(--mono);
+    font: clamp(14px, 1.26vw, 22px) var(--mono);
     color: var(--accent);
   }
   .role::before {
@@ -61,7 +61,7 @@ const posts = await articles(Astro.params.lang);
   }
   h1 {
     margin: .45em 0 .25em;
-    font-size: clamp(42px, 4.65vw, 88px);
+    font-size: clamp(38px, 4.12vw, 78px);
     font-weight: 750;
     line-height: 1.2;
     letter-spacing: -.03em;
@@ -82,22 +82,25 @@ const posts = await articles(Astro.params.lang);
   }
   .fields {
     word-spacing: .44em;
-    font-size: clamp(16px, 1.55vw, 28px);
+    font-size: clamp(15px, 1.4vw, 25px);
     letter-spacing: .07em;
   }
   :global(:lang(en)).fields { font-size: clamp(14px, 1.28vw, 23px); word-spacing: 0; letter-spacing: 0; }
+  .section-block { --resource-size: clamp(16px, 1.36vw, 23px); }
+  .section-heading { font-size: clamp(21px, 1.93vw, 32px); }
   @media (min-width: 801px) and (max-width: 1000px) {
-    h1 { font-size: 4.3vw; }
+    h1 { font-size: 3.9vw; }
     .fields { word-spacing: .1em; letter-spacing: 0; }
   }
   @media (max-width: 800px) {
     .intro { min-height: 258px; padding: 0; }
-    h1 { font-size: 5.35vw; }
+    h1 { font-size: 4.85vw; }
   }
   @media (max-width: 650px) {
     .intro { flex-direction: column; aspect-ratio: auto; padding-top: 2rem; align-items: start; }
     .role { font-size: 13px; }
-    h1 { font-size: clamp(36px, 10.9vw, 54px); }
-    .fields { font-size: clamp(14px, 4vw, 18px); word-spacing: .15em; }
+    h1 { font-size: clamp(32px, 9.8vw, 49px); }
+    .fields { font-size: clamp(14px, 3.7vw, 17px); word-spacing: .15em; }
+    .section-heading { font-size: 19px; }
   }
 </style>

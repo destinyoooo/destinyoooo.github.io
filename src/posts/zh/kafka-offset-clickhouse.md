@@ -2,7 +2,7 @@
 title: Kafka 积压为零，ClickHouse 为什么还会少一条日志？
 description: 消费进度可能先于写库成功。用同一条日志复现漏写和重放，说明怎样核对消费组的提交位置与目标表里的记录。
 date: 2026-12-28
-tag: Kafka
+tag: [Kafka, ClickHouse, Go]
 ---
 
 > **消费组可能在日志写入 ClickHouse 之前就提交了进度。** 此时进程一旦崩溃，重启后就可能跳过这条日志。即使 Kafka 显示积压为零，也不能据此确认每条日志都已入库。

@@ -1,6 +1,6 @@
 # destinyoooo.github.io
 
-> 当前 · 创建于 2025-11-14 17:21 · 更新于 2026-12-28 16:13（北京时间）
+> 当前 · 创建于 2025-11-14 17:21 · 更新于 2026-12-28 16:36（北京时间）
 >
 > 适用于本仓库的 Astro 站点和 `.github/workflows/deploy-pages.yml`。
 
@@ -41,7 +41,7 @@ npm run dev
 title: Go 中的请求超时
 description: 用一个 HTTP 请求介绍超时如何传递。
 date: 2026-12-28
-tag: Go
+tag: [Go, HTTP]
 ---
 
 ## 设置超时
@@ -49,7 +49,10 @@ tag: Go
 在这里写正文。
 ```
 
-首页按日期展示最新三篇文章。二级标题生成文章目录，正文参与全文搜索。构建时会发布该目录中的所有文章，包括三篇示例文章。
+- `date` 填写文章的编写日期，首页按这个日期展示最新三篇。整理旧笔记时，若实际发布日期不同，可以另填 `published` 供 RSS 使用。
+- 单个标签可写成 `tag: Go`，多个标签可写成 `tag: [Go, MySQL, ClickHouse]`。点击任一标签可筛选文章，搜索框也支持用 `CK` 查找 ClickHouse。
+
+二级标题生成文章目录，正文参与全文搜索。构建时会发布该目录中的所有文章，包括三篇示例文章。
 
 当前只生成中文站点。要恢复英文版，取消 `src/site.ts` 中 `'en'` 的注释并重新构建。在 `src/posts/en/` 使用同名文件关联译文。
 
@@ -113,5 +116,7 @@ npm run dev
 ```
 
 ## 部署
+
+在仓库的 Settings → Pages → Build and deployment 中，将 Source 设为 GitHub Actions，避免同时从分支的 `/docs` 目录构建。
 
 推送到 `main`、手动触发或每两小时的定时任务都会启动 GitHub Actions。工作流采集热点后执行 `npm ci` 和 `npm run build`，仅将 `dist/` 发布到 GitHub Pages。定时任务安排在北京时间偶数小时的第 17 分钟，页面显示实际采集时间。

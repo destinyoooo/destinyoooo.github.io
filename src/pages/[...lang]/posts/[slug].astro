@@ -2,6 +2,7 @@
 import { ArrowLeft } from '@lucide/astro';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../Layout.astro';
+import ArticleTags from '../../../components/ArticleTags.astro';
 import { languages } from '../../../site';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ export async function getStaticPaths() {
 
 const { post, translated } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, date, tag } = post.data;
+const { title, description, date, tags } = post.data;
 const en = Astro.params.lang === 'en';
 const toc = headings.filter(heading => heading.depth === 2);
 ---
@@ -30,7 +31,10 @@ const toc = headings.filter(heading => heading.depth === 2);
         <ArrowLeft size={18} />{en ? 'All articles' : '全部文章'}
       </a>
       <h1>{title}</h1>
-      <div class="meta"><time>{date.toISOString().slice(0, 10)}</time> · {tag}</div>
+      <div class="meta">
+        <time>{date.toISOString().slice(0, 10)}</time>
+        <ArticleTags tags={tags} />
+      </div>
       <div
         class="prose"
         data-copy={en ? 'Copy' : '复制'}
@@ -81,7 +85,15 @@ const toc = headings.filter(heading => heading.depth === 2);
   article { overflow-wrap: anywhere; }
   .back { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); }
   h1 { margin: 3rem 0 1rem; font-size: clamp(30px, 3.1vw, 50px); }
-  .meta { color: var(--muted); font: 16px var(--mono); margin-bottom: 2em; }
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65em 1em;
+    color: var(--muted);
+    font: 16px var(--mono);
+    margin-bottom: 2em;
+  }
   aside {
     position: sticky;
     align-self: start;

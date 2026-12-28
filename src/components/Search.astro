@@ -33,7 +33,8 @@ const label = en ? 'Search articles' : '搜索文章';
 
   function showResults() {
     if (!posts) return;
-    const term = query.value.trim().toLowerCase();
+    const input = query.value.trim().toLowerCase();
+    const term = input === 'ck' ? 'clickhouse' : input;
     const matches = posts.filter(({ title, tag, body }) =>
       [title, tag, body].some(value => value.toLowerCase().includes(term))
     );
@@ -141,11 +142,11 @@ const label = en ? 'Search articles' : '搜索文章';
   .results { padding: 1rem; max-height: 55vh; overflow: auto; }
   .results :global(a) {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    gap: .4rem;
     padding: 14px 12px;
     border-radius: 6px;
+    text-wrap: balance;
   }
   .results :global(a:is(:hover, :focus)) { background: var(--active); }
   .results :global(small) { color: var(--accent); }

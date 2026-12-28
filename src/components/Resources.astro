@@ -31,7 +31,7 @@ const projects = section === 'projects';
     gap: .8em;
     padding: 1em 1.12em;
     border-radius: 7px;
-    font-size: clamp(16px, 1.53vw, 26px);
+    font-size: var(--resource-size, clamp(16px, 1.53vw, 26px));
     font-weight: 600;
     background: linear-gradient(120deg, var(--panel), var(--bg));
     border: 1px solid var(--edge);
@@ -43,6 +43,6 @@ const projects = section === 'projects';
   .detailed { max-width: 850px; }
   p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--muted); font-weight: 400; }
   @media (max-width: 1000px) {
-    a { padding: 1em; gap: .9em; font-size: 18px; }
+    a { padding: 1em; gap: .9em; font-size: var(--resource-size, 18px); }
   }
 </style>

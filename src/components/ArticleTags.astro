@@ -1,0 +1,28 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+const path = Astro.params.lang === 'en' ? '/en/posts/' : '/posts/';
+---
+<span class="tags">
+  {tags.map(tag => <a href={path + '?tag=' + encodeURIComponent(tag)} data-tag={tag}>{tag}</a>)}
+</span>
+
+<style>
+  .tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font: clamp(12px, 1.05vw, 16px)/1.4 var(--mono);
+  }
+  a {
+    position: relative;
+    border: 1px solid var(--edge);
+    background: var(--tag);
+    border-radius: .35em;
+    padding: .1em .55em;
+  }
+  a:hover, a:focus-visible { border-color: var(--accent); color: var(--accent); }
+</style>

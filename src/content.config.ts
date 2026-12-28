@@ -8,8 +8,12 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    tag: z.string(),
-  }),
+    published: z.coerce.date().optional(),
+    tag: z.union([z.string(), z.array(z.string()).min(1)]),
+  }).transform(({ tag, ...data }) => ({
+    ...data,
+    tags: Array.isArray(tag) ? tag : [tag],
+  })),
 });
 
 export const collections = { posts };

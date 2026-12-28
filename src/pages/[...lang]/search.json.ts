@@ -5,9 +5,9 @@ export const getStaticPaths = languagePaths;
 
 export const GET: APIRoute = async ({ params }) => {
   const posts = await articles(params.lang);
-  return Response.json(posts.map(({ title, tag, href, entry }) => ({
+  return Response.json(posts.map(({ title, tags, href, entry }) => ({
     title,
-    tag,
+    tag: tags.join(' · '),
     href,
     body: entry.body,
   })));
