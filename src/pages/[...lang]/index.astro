@@ -4,14 +4,12 @@ import Layout from '../../Layout.astro';
 import ServerStack from '../../components/ServerStack.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import Resources from '../../components/Resources.astro';
-import { articles, languagePaths } from '../../site';
+import { articlesByPublication, languagePaths } from '../../site';
 
 export const getStaticPaths = languagePaths;
 
 const en = Astro.params.lang === 'en';
-const latestPosts = (await articles(Astro.params.lang))
-  .sort((a, b) => (b.published ?? b.date).getTime() - (a.published ?? a.date).getTime())
-  .slice(0, 3);
+const latestPosts = (await articlesByPublication(Astro.params.lang)).slice(0, 3);
 ---
 <Layout>
   <section class="intro">
@@ -51,7 +49,7 @@ const latestPosts = (await articles(Astro.params.lang))
     align-items: center;
     gap: .9em;
     letter-spacing: .14em;
-    font: clamp(14px, 1.26vw, 22px) var(--mono);
+    font: clamp(13px, 1.14vw, 19px) var(--mono);
     color: var(--accent);
   }
   .role::before {
@@ -63,7 +61,7 @@ const latestPosts = (await articles(Astro.params.lang))
   }
   h1 {
     margin: .45em 0 .25em;
-    font-size: clamp(38px, 4.12vw, 78px);
+    font-size: clamp(34px, 3.65vw, 68px);
     font-weight: 750;
     line-height: 1.2;
     letter-spacing: -.03em;
@@ -84,25 +82,29 @@ const latestPosts = (await articles(Astro.params.lang))
   }
   .fields {
     word-spacing: .44em;
-    font-size: clamp(15px, 1.4vw, 25px);
+    font-size: clamp(14px, 1.25vw, 22px);
     letter-spacing: .07em;
   }
   :global(:lang(en)).fields { font-size: clamp(14px, 1.28vw, 23px); word-spacing: 0; letter-spacing: 0; }
-  .section-block { --resource-size: clamp(16px, 1.36vw, 23px); }
-  .section-heading { font-size: clamp(21px, 1.93vw, 32px); }
+  .section-block {
+    --article-size: clamp(17px, 1.55vw, 26px);
+    --resource-size: clamp(15px, 1.22vw, 20px);
+  }
+  .section-heading { font-size: clamp(19px, 1.72vw, 28px); }
   @media (min-width: 801px) and (max-width: 1000px) {
-    h1 { font-size: 3.9vw; }
+    h1 { font-size: 3.5vw; }
     .fields { word-spacing: .1em; letter-spacing: 0; }
   }
   @media (max-width: 800px) {
     .intro { min-height: 258px; padding: 0; }
-    h1 { font-size: 4.85vw; }
+    h1 { font-size: 4.35vw; }
   }
   @media (max-width: 650px) {
     .intro { flex-direction: column; aspect-ratio: auto; padding-top: 2rem; align-items: start; }
     .role { font-size: 13px; }
-    h1 { font-size: clamp(32px, 9.8vw, 49px); }
-    .fields { font-size: clamp(14px, 3.7vw, 17px); word-spacing: .15em; }
-    .section-heading { font-size: 19px; }
+    h1 { font-size: clamp(30px, 8.8vw, 44px); }
+    .fields { font-size: clamp(14px, 3.4vw, 16px); word-spacing: .15em; }
+    .section-block { --article-size: 16px; }
+    .section-heading { font-size: 18px; }
   }
 </style>

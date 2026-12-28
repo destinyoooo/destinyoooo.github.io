@@ -17,9 +17,15 @@ export async function articles(lang?: string) {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .map(entry => ({
       ...entry.data,
+      published: entry.data.published ?? entry.data.date,
       entry,
       href: (lang === 'en' ? '/en' : '') + '/posts/' + entry.id.slice(prefix.length) + '/',
     }));
+}
+
+export async function articlesByPublication(lang?: string) {
+  const posts = await articles(lang);
+  return posts.sort((a, b) => b.published.getTime() - a.published.getTime());
 }
 
 export const github = 'https://github.com/destinyoooo';

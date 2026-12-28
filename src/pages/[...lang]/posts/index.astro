@@ -1,14 +1,14 @@
 ---
 import Layout from '../../../Layout.astro';
 import ArticleList from '../../../components/ArticleList.astro';
-import { articles, languagePaths } from '../../../site';
+import { articlesByPublication, languagePaths } from '../../../site';
 
 export const getStaticPaths = languagePaths;
-const posts = await articles(Astro.params.lang);
+const posts = await articlesByPublication(Astro.params.lang);
 const en = Astro.params.lang === 'en';
 const title = en ? 'All articles' : '全部文章';
 const tags = new Set(posts.flatMap(post => post.tags));
-const years = new Set(posts.map(post => post.date.getUTCFullYear()));
+const years = new Set(posts.map(post => post.published.getUTCFullYear()));
 ---
 <Layout title={title}>
   <div class="page">
@@ -20,7 +20,7 @@ const years = new Set(posts.map(post => post.date.getUTCFullYear()));
     {Array.from(years, year => (
       <section>
         <h2>{year}</h2>
-        <ArticleList posts={posts.filter(post => post.date.getUTCFullYear() === year)} />
+        <ArticleList posts={posts.filter(post => post.published.getUTCFullYear() === year)} />
       </section>
     ))}
   </div>
