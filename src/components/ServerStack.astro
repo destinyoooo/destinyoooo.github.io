@@ -99,9 +99,9 @@ const wires = [
   .stack {
     width: 58%;
     position: absolute;
-    right: -1.8%;
-    top: 2rem;
-    height: calc(100% - 2rem);
+    right: 1%;
+    top: 2.75rem;
+    height: calc(100% - 2.75rem);
     color: #ace7d5;
     pointer-events: none;
   }
@@ -117,9 +117,9 @@ const wires = [
     :global(.intro:hover) .lid { transform: none; }
   }
   @media (max-width: 800px) {
-    .stack { top: 0; height: auto; }
+    .stack { top: 0; height: 100%; }
   }
   @media (max-width: 650px) {
-    .stack { position: relative; width: min(100%, 380px); right: auto; margin: -.8rem auto 0; }
+    .stack { position: relative; width: min(82%, 300px); height: auto; right: auto; margin: -.8rem auto 0; }
   }
 </style>

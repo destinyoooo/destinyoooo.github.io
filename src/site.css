@@ -65,7 +65,7 @@ button:hover, a:hover, .current, .section-heading svg { color: var(--accent); }
   justify-content: center;
   gap: .56em;
   margin: clamp(38px, 5.1vh, 60px) 0 clamp(32px, 4vh, 58px);
-  font: bold clamp(19px, 1.72vw, 29px) var(--mono);
+  font: bold clamp(17px, 1.48vw, 24px) var(--mono);
   letter-spacing: -.035em;
 }
 .brand svg { width: 1.45em; color: var(--accent); }
@@ -83,7 +83,8 @@ nav a {
   display: flex;
   align-items: center;
   gap: .85em;
-  font-size: clamp(18px, 1.5vw, 25px);
+  font-size: clamp(16px, 1.28vw, 20px);
+  min-height: 42px;
   padding: .52em .92em;
   border-radius: 7px;
   position: relative;
