@@ -1,0 +1,124 @@
+---
+import {
+  ArrowUpRight, Binary, BookOpen, Check, FlaskConical, Grid2x2, Image, MousePointer2,
+  RotateCcw, ScanLine, SlidersHorizontal,
+} from '@lucide/astro';
+import Layout from '../../Layout.astro';
+import { block, copies, height, messageSize, threshold, visitors, width } from '../../watermark';
+import '../../watermark.css';
+
+const title = '数字水印与截图溯源';
+const description = '给同一张图写入不同编号，看看经过 JPEG 压缩后还能读出多少信息。';
+---
+<Layout title={title} description={description} translated={false}>
+  <section class="wm">
+    <header>
+      <a href="/lab/"><FlaskConical />实验室</a>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+
+    <div class="methods">
+      <div role="group" aria-label="水印编码方式">
+        <button data-method="contrast" aria-pressed="true"><Grid2x2 />分区亮度</button>
+        <button data-method="lsb" aria-pressed="false"><Binary />最低位 LSB</button>
+      </div>
+      <a href="/posts/screenshot-watermark/"><BookOpen />阅读原理<ArrowUpRight /></a>
+    </div>
+
+    <noscript>请启用 JavaScript 运行本地实验。</noscript>
+    <div class="workbench">
+      <div class="viewer">
+        <div class="bar">
+          <h2><Image />图像预览</h2>
+          <div class="toggle" role="group" aria-label="预览图像">
+            {['原图', '写入后', '解码后', '差异图'].map((label, i) => (
+              <button data-view={i} aria-pressed={i === 2 ? 'true' : 'false'}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div class="picture">
+          <canvas width={width} height={height} tabindex="0" aria-label="模拟风景图，点选或用方向键选择取样区域" />
+          <span class="marker" aria-hidden="true"></span>
+        </div>
+        <div class="caption">
+          <span><MousePointer2 /><span id="view-hint">点选图像，检查局部像素</span></span>
+          <label><input type="checkbox" id="mask" />遮挡右上角</label>
+        </div>
+        <div class="inspect">
+          <div>
+            <span id="metric">对角亮度差</span>
+            <code id="location"></code>
+          </div>
+          {['原图', '写入后', '解码后'].map(label => (
+            <div><span>{label}</span><code class="reading"></code></div>
+          ))}
+        </div>
+      </div>
+
+      <div class="settings">
+        <div class="bar">
+          <h2><SlidersHorizontal />实验参数</h2>
+          <button id="restore"><RotateCcw />重置</button>
+        </div>
+        <div class="toggle" role="group" aria-label="选择模拟访客">
+          {visitors.map(({ name, id }, i) => (
+            <button data-id={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
+          ))}
+          <button data-id="" aria-pressed="false">无水印</button>
+        </div>
+        <label class="identity">
+          <span>写入编号<small>4 位字母或数字</small></span>
+          <input id="identifier" value={visitors[0].id} aria-label="写入编号" maxlength="4" pattern="[A-Za-z0-9]{4}"
+            autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="setting" id="strength-row">
+          <label for="strength">水印强度 <output for="strength"></output></label>
+          <input id="strength" type="range" min="1" max="16" value="3" />
+        </div>
+        <p id="lsb-note" hidden>每块只用一个像素的红色通道，最低位为 0 或 1，通道值最多变化 1。</p>
+        <div class="format">
+          <span>保存格式</span>
+          <div class="toggle" role="group" aria-label="保存格式">
+            <button data-format="png" aria-pressed="false">PNG</button>
+            <button data-format="jpeg" aria-pressed="true">JPEG</button>
+          </div>
+        </div>
+        <div class="setting">
+          <label for="quality">JPEG 质量 <output for="quality"></output></label>
+          <input id="quality" type="range" min="10" max="100" value="90" />
+        </div>
+
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <h2><ScanLine />提取结果 <span id="success" hidden><Check />完整读回</span></h2>
+          <div class="recovered">
+            <strong id="decoded"></strong>
+            <span id="match"></span>
+          </div>
+          <div class="bits" aria-hidden="true">
+            {Array.from({ length: messageSize }, () => <i />)}
+          </div>
+          <p id="tally"></p>
+          <p id="raw"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div>
+        <h2>如何写入</h2>
+        <p id="explain">每个 {block} × {block} 像素块写 1 位。写 1 时调亮左上、右下两区，调暗另两区，写 0 时相反。</p>
+      </div>
+      <div>
+        <h2>如何读回</h2>
+        <p>每一位有 {copies} 份副本，至少 {threshold} 票一致才采信。与写入值对照，绿色为读对，橙色为读错，灰色为未知。</p>
+      </div>
+      <div>
+        <h2>如何溯源</h2>
+        <p>用读出的编号查本地模拟记录。试试切换访客或编辑编号。匹配只能提示画面来源，无法证明谁转发了截图。</p>
+      </div>
+    </div>
+    <footer>仅处理浏览器生成的 {width} × {height} 示例图。访客与编号均为虚构，图片和输入不会上传。不同浏览器的 JPEG 编码结果可能有差异。</footer>
+  </section>
+</Layout>
+<script src="../../watermark-player.ts"></script>

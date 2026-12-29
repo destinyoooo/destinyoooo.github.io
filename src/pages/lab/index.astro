@@ -1,0 +1,54 @@
+---
+import { ArrowRight, Cpu, ScanLine } from '@lucide/astro';
+import Layout from '../../Layout.astro';
+
+const labs = [
+  {
+    title: '数字水印与截图溯源',
+    href: '/lab/watermark/',
+    description: '把编号藏进像素，对比两种水印经过 JPEG 压缩后还能读出多少信息。',
+    icon: ScanLine,
+  },
+  {
+    title: 'Go GMP 调度模型',
+    href: '/lab/go-gmp/',
+    description: '跟着 Goroutine 看调度、工作窃取、通道阻塞、系统调用和抢占。',
+    icon: Cpu,
+  },
+];
+---
+<Layout title="实验室" translated={false}>
+  <section class="page">
+    <h1>实验室</h1>
+    {labs.map(({ title, href, description, icon: Icon }) => (
+      <a href={href}>
+        <Icon />
+        <div>
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
+        <ArrowRight />
+      </a>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    padding: 1.45em .25em;
+    border-top: 1px solid var(--line);
+  }
+  a:last-child { border-bottom: 1px solid var(--line); }
+  a svg { flex-shrink: 0; color: var(--accent); }
+  a svg:first-child { width: 1.8em; height: 1.8em; }
+  a svg:last-child { margin-left: auto; width: 1.15em; }
+  h2 { font-size: clamp(17px, 1.4vw, 22px); }
+  p { font-size: clamp(14px, 1.12vw, 18px); margin-top: .4em; color: var(--muted); line-height: 1.65; }
+  @media (max-width: 550px) {
+    a { gap: .65em; align-items: start; }
+    a svg:first-child { width: 1.25em; height: 1.25em; }
+  }
+</style>
