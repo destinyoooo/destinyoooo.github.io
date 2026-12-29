@@ -1,0 +1,134 @@
+---
+import {
+  Activity, ArrowLeftRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, CirclePause,
+  Clock, Cpu, FlaskConical, Globe, Layers, ListOrdered, Network, Pause, Play, RotateCcw, Workflow, Zap,
+} from '@lucide/astro';
+import Layout from '../../Layout.astro';
+import { runtimeSource, scenarios } from '../../gmp';
+import '../../gmp.css';
+
+const icons = [Workflow, ArrowLeftRight, CirclePause, Cpu, Zap];
+const description = '逐步观察 Go 如何调度 Goroutine、窃取工作，以及在阻塞和抢占后恢复执行。';
+---
+<Layout title="Go GMP 调度模型" description={description} translated={false}>
+  <section class="gmp">
+    <header>
+      <div class="lab-label"><FlaskConical /> 调度实验室 <span>Go 1.25.7</span></div>
+      <h1>Go GMP 调度模型</h1>
+      <p>线程 <b>M</b> 持有逻辑处理器 <b>P</b>，<span>才能执行 <b>G</b> 中的用户 Go 代码。</span></p>
+    </header>
+
+    <div class="scenarios" role="group" aria-label="调度场景">
+      {scenarios.map(({ name }, i) => {
+        const Icon = icons[i];
+        return (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}><Icon />{name}</button>
+        );
+      })}
+    </div>
+
+    <noscript>请启用 JavaScript 运行调度演示。</noscript>
+    <div class="simulator" role="group" aria-label="Go 调度模拟">
+      <div class="stage">
+        <div class="telemetry">
+          <code>GOMAXPROCS = 2</code>
+          <div class="legend">
+            <span>就绪 <b id="ready-count"></b></span>
+            <span>运行 <b id="run-count"></b></span>
+            <span id="wait-count"></span>
+          </div>
+        </div>
+        <div class="diagram">
+          <div class="pools">
+            <div class="pool">
+              <span class="pool-label"><Globe /> 全局队列</span>
+              <div id="global-queue" class="slots"></div>
+            </div>
+            <div class="pool blocked" id="blocked" hidden>
+              <span class="pool-label"><Clock /><span id="blocked-label"></span></span>
+              <div id="blocked-g" class="slots"></div>
+            </div>
+            <label class="pool" id="queue-config" hidden>
+              <span class="pool-label">P0 初始队列</span>
+              <span class="choice">
+                <select id="length" aria-label="P0 初始队列长度">
+                  {[3, 4, 5, 6].map(n => <option selected={n === 4} value={n}>{n} 个 G</option>)}
+                </select>
+                <ChevronDown />
+              </span>
+            </label>
+          </div>
+          <div class="fork" aria-hidden="true">
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M50 0V17 M24 40V24Q24 17 25.5 17H74.5Q76 17 76 24V40" />
+              <path d="M24 0V40 M24 17H74.5Q76 17 76 24V40" />
+            </svg>
+            <i></i><i></i>
+          </div>
+          <div class="lanes">
+            {[0, 1].map(id => (
+              <div class="lane">
+                <div class="processor">
+                  <div class="unit"><Layers /><strong>P{id}</strong><span>逻辑处理器</span></div>
+                  <div class="queues">
+                    <div><code>runnext</code><div class="slots next-g"></div></div>
+                    <div><span>本地队列</span><div class="slots local"></div></div>
+                  </div>
+                </div>
+                <div class="link-line" aria-hidden="true"></div>
+                <div class="thread">
+                  <div class="unit"><Network /><strong></strong><span>系统线程</span></div>
+                  <div class="executing"><Activity /><span class="slots"></span></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="演示控制">
+        <button id="play"><Play fill="currentColor" /><Pause fill="currentColor" /><span>播放</span></button>
+        <button id="back" aria-label="上一步" title="上一步"><ChevronLeft /><span>上一步</span></button>
+        <button id="forward" aria-label="下一步" title="下一步"><span>下一步</span><ChevronRight /></button>
+        <button id="reset" aria-label="重新开始" title="重新开始"><RotateCcw /></button>
+        <input id="progress" type="range" min="1" step="1" aria-label="调度步骤" />
+        <label class="choice">
+          <select id="speed" aria-label="播放速度">
+            {[0.5, 1, 1.5, 2].map(n => <option selected={n === 1} value={n}>{n}×</option>)}
+          </select>
+          <ChevronDown />
+        </label>
+      </div>
+
+      <section class="steps" aria-label="调度过程">
+        <h2><ListOrdered /><span>调度过程</span><span id="position"></span></h2>
+        <ol></ol>
+        <div class="step-description" aria-live="polite" aria-atomic="true">
+          <p></p>
+          <a target="_blank" rel="noopener"><code></code><ArrowUpRight /></a>
+        </div>
+      </section>
+    </div>
+
+    <dl class="glossary">
+      <div>
+        <dt><b>G</b> Goroutine</dt>
+        <dd>要执行的任务。每个 G 都有自己的栈和执行状态，可以在不同线程上恢复。</dd>
+      </div>
+      <div>
+        <dt><b>M</b> Machine</dt>
+        <dd>操作系统线程。线程可以阻塞在系统调用中，线程数可以多于 P 的数量。</dd>
+      </div>
+      <div>
+        <dt><b>P</b> Processor</dt>
+        <dd>运行用户 Go 代码所需的调度资源。每个 P 都有本地队列，P 的数量等于 GOMAXPROCS。</dd>
+      </div>
+    </dl>
+    <footer>
+      <p>按 Go 1.25.7 模拟一种可能的调度顺序。编号仅用于区分示例中的任务和线程，播放间隔与实际耗时无关。</p>
+      <a href={runtimeSource + 'HACKING.md#gs-ms-ps'} target="_blank" rel="noopener">运行时文档 <ArrowUpRight /></a>
+    </footer>
+  </section>
+</Layout>
+
+<script src="../../gmp-player.ts"></script>

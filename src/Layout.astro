@@ -1,5 +1,5 @@
 ---
-import { House, FileText, CodeXml, Radar, Box, User, Rss, Sun, Moon, Menu, X } from '@lucide/astro';
+import { House, FileText, CodeXml, FlaskConical, Radar, Box, User, Rss, Sun, Moon, Menu, X } from '@lucide/astro';
 import { github, languages } from './site';
 import Search from './components/Search.astro';
 import './site.css';
@@ -18,7 +18,10 @@ const nav = [
   { path: '/', label: en ? 'Home' : '首页', icon: House },
   { path: '/posts/', label: en ? 'Articles' : '文章', icon: FileText },
   { path: '/projects/', label: en ? 'Projects' : '项目', icon: CodeXml },
-  ...(en ? [] : [{ path: '/radar/', label: '热点雷达', icon: Radar }]),
+  ...(en ? [] : [
+    { path: '/lab/go-gmp/', label: '实验室', icon: FlaskConical },
+    { path: '/radar/', label: '热点雷达', icon: Radar },
+  ]),
   { path: '/tools/', label: en ? 'Tools' : '工具', icon: Box },
   { path: '/about/', label: en ? 'About' : '关于', icon: User },
 ];
