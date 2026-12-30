@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes 核心组件及调用关系</title>
+  <desc id="desc">箭头由请求发起方指向接收方。kubectl、控制器、调度器、CoreDNS、kube-proxy 和 kubelet 访问 API Server，由它读写 etcd。kubelet 通过 CRI 调用容器运行时，运行时调用 CNI 插件。应用 Pod 向 CoreDNS 查询服务名。</desc>
+  <style>
+    text { font: 500 16px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #edf7ff; text-anchor: middle; }
+    .heading { font-size: 18px; font-weight: 650; fill: #b4dfff; }
+    .box rect { fill: #172d41; stroke: #537fa2; }
+    .box text { font-weight: 620; }
+    .box .sub { font-weight: 450; font-size: 15px; fill: #c1d7e7; }
+    .api rect { fill: #1f4667; stroke: #87c5f5; }
+    .api text { font-size: 19px; }
+    .node rect { fill: #10352e; stroke: #56ba96; }
+    .node .sub { fill: #b0e6d3; }
+    .addon rect { fill: #2c2743; stroke: #9487ca; }
+    .addon .sub { fill: #d7cef6; }
+    .client rect { fill: #1e2732; stroke: #778899; }
+    .edge text { font-size: 15px; fill: #c1ddf4; }
+    .edge path { fill: none; stroke: #94caff; stroke-width: 1.7; marker-end: url(#blue); }
+    .local text { fill: #b3eed4; }
+    .local path { stroke: #71dbb2; marker-end: url(#green); }
+  </style>
+  <defs>
+    <marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#94caff"/>
+    </marker>
+    <marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#71dbb2"/>
+    </marker>
+  </defs>
+  <rect width="760" height="600" rx="15" fill="#0c1621"/>
+  <path d="M160 9 H739 Q751 9 751 21 V262 Q751 274 739 274 H21 Q9 274 9 262 V184 Q9 172 21 172 H136 Q148 172 148 160 V21 Q148 9 160 9 Z" fill="#101f2f" stroke="#3a6283"/>
+  <rect x="227" y="336" width="524" height="254" rx="12" fill="#0e2328" stroke="#366461"/>
+  <text class="heading" x="449" y="36">控制面</text>
+  <rect x="440" y="322" width="106" height="28" rx="9" fill="#143238" stroke="#366461"/>
+  <text class="heading" x="493" y="342" style="fill:#9ce6d0">工作节点</text>
+  <g class="edge local">
+    <path d="M116 514 V442"/>
+    <rect x="69.5" y="462" width="93" height="24" rx="4" fill="#0c1621"/>
+    <text x="116" y="479">查询服务名</text>
+  </g>
+  <g class="edge">
+    <path d="M77 118 V193"/>
+    <rect x="38" y="133" width="78" height="24" rx="4" fill="#0c1621"/>
+    <text x="77" y="150">提交请求</text>
+  </g>
+  <g class="edge">
+    <path d="M116 375 V261"/>
+    <rect x="35" y="292" width="162" height="24" rx="4" fill="#0c1621"/>
+    <text x="116" y="309">监听 Service 等对象</text>
+  </g>
+  <g class="edge">
+    <path d="M362 375 V261"/>
+    <rect x="248" y="292" width="228" height="24" rx="4" fill="#0c1621"/>
+    <text x="362" y="309">监听 Service 和 EndpointSlice</text>
+  </g>
+  <g class="edge">
+    <path d="M623 375 V261"/>
+    <rect x="538" y="292" width="170" height="24" rx="4" fill="#0c1621"/>
+    <text x="623" y="309">监听 Pod、上报状态</text>
+  </g>
+  <g class="edge">
+    <path d="M277 118 V193"/>
+    <rect x="215" y="133" width="124" height="24" rx="4" fill="#101f2f"/>
+    <text x="277" y="150">观察和更新对象</text>
+  </g>
+  <g class="edge">
+    <path d="M496 118 V193"/>
+    <rect x="417" y="133" width="158" height="24" rx="4" fill="#101f2f"/>
+    <text x="496" y="150">监听 Pod、提交绑定</text>
+  </g>
+  <g class="edge">
+    <path d="M671 195 V120"/>
+    <rect x="629" y="133" width="84" height="24" rx="4" fill="#101f2f"/>
+    <text x="671" y="150">读写对象</text>
+  </g>
+  <g class="edge local">
+    <path d="M623 440 V505"/>
+    <rect x="599" y="462" width="48" height="24" rx="4" fill="#0e2328"/>
+    <text x="623" y="479">CRI</text>
+  </g>
+  <g class="edge local">
+    <path d="M522 540 H461"/>
+    <rect x="472" y="528" width="40" height="24" rx="4" fill="#0e2328"/>
+    <text x="492" y="545">调用</text>
+  </g>
+  <g class="box client">
+    <rect x="17.5" y="51" width="119" height="67" rx="9"/>
+    <text x="77" y="78">kubectl</text>
+    <text class="sub" x="77" y="101">命令行客户端</text>
+  </g>
+  <g class="box">
+    <rect x="161" y="51" width="232" height="67" rx="9"/>
+    <text x="277" y="78">kube-controller-manager</text>
+    <text class="sub" x="277" y="101">运行各类控制器</text>
+  </g>
+  <g class="box">
+    <rect x="409" y="51" width="174" height="67" rx="9"/>
+    <text x="496" y="78">kube-scheduler</text>
+    <text class="sub" x="496" y="101">为 Pod 选择节点</text>
+  </g>
+  <g class="box">
+    <rect x="603" y="51" width="136" height="67" rx="9"/>
+    <text x="671" y="78">etcd</text>
+    <text class="sub" x="671" y="101">保存集群状态</text>
+  </g>
+  <g class="box api">
+    <rect x="21" y="195" width="718" height="64" rx="9"/>
+    <text x="380" y="221">kube-apiserver</text>
+    <text class="sub" x="380" y="244">提供 Kubernetes API</text>
+  </g>
+  <g class="box addon">
+    <rect x="24" y="375" width="184" height="65" rx="9"/>
+    <text x="116" y="401">CoreDNS</text>
+    <text class="sub" x="116" y="424">集群 DNS 插件</text>
+  </g>
+  <g class="box node">
+    <rect x="257" y="375" width="210" height="65" rx="9"/>
+    <text x="362" y="401">kube-proxy</text>
+    <text class="sub" x="362" y="424">维护 Service 转发规则</text>
+  </g>
+  <g class="box node">
+    <rect x="518" y="375" width="210" height="65" rx="9"/>
+    <text x="623" y="401">kubelet</text>
+    <text class="sub" x="623" y="424">管理本机 Pod</text>
+  </g>
+  <g class="box node">
+    <rect x="522.5" y="507" width="201" height="65" rx="9"/>
+    <text x="623" y="533">容器运行时</text>
+    <text class="sub" x="623" y="556">拉取镜像、启停容器</text>
+  </g>
+  <g class="box addon">
+    <rect x="265" y="507" width="194" height="65" rx="9"/>
+    <text x="362" y="533">CNI 插件</text>
+    <text class="sub" x="362" y="556">配置 Pod 网络</text>
+  </g>
+  <g class="box client">
+    <rect x="40.5" y="514" width="151" height="51" rx="9"/>
+    <text x="116" y="545">应用 Pod</text>
+  </g>
+</svg>
