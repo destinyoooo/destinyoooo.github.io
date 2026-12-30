@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes Pod 生命周期</title>
+  <desc id="desc">Pod 创建并调度后启动容器。运行期间就绪检查决定能否接收流量。删除时，流量摘除与容器退出并行进行。</desc>
+  <style>
+    text { font: 500 15px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #eef6ff; }
+    g:not([class]) rect { fill: #172b3d; stroke: #496e8e; }
+    .active rect { fill: #103329; stroke: #56cd9a; }
+    .active text { fill: #9af5c8; }
+    .closing rect { fill: #36291f; stroke: #c39965; }
+    .closing text { fill: #ffdaa3; }
+    .labels rect { stroke: none; }
+    .labels text { font-size: 13.5px; fill: #d0dfee; }
+    .headers text { font-weight: 650; fill: #93ccff; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#a4bed6"/>
+    </marker>
+  </defs>
+  <rect width="460" height="1120" rx="14" fill="#0d1722"/>
+  <rect x="82" y="14" width="296" height="246" rx="12" fill="#101f2f" stroke="#355673"/>
+  <rect x="12" y="282" width="436" height="294" rx="12" fill="#0e2326" stroke="#2d685d"/>
+  <rect x="38" y="720" width="202" height="294" rx="12" fill="#101f2f" stroke="#355673"/>
+  <rect x="249" y="720" width="199" height="294" rx="12" fill="#251e1c" stroke="#7c5b3d"/>
+  <g class="headers">
+    <text x="230" y="39">Pending</text>
+    <text x="71" y="322" style="fill:#9af5c8">Running</text>
+    <text x="141" y="744">流量摘除</text>
+    <text x="352" y="744" style="fill:#ffdaa3">容器退出</text>
+  </g>
+  <g fill="none" stroke="#8eacc7" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M230 88 V105"/>
+    <path d="M230 141 V158"/>
+    <path d="M230 194 V211"/>
+    <path d="M230 247 V299"/>
+    <path d="M310 308 H323 Q332 308 332 317 Q332 326 323 326 H310" stroke="#78dcac"/>
+    <path d="M230 335 V356"/>
+    <path d="M150 392 V404 H86 V454"/>
+    <path d="M149 466 H311" stroke="#78dcac"/>
+    <path d="M311 485 H149" stroke-dasharray="4 3"/>
+    <path d="M374 494 V524"/>
+    <path d="M116 576 V632"/>
+    <path d="M344 576 V632"/>
+    <path d="M116 670 V682 H18 V1086 H144" stroke="#698ba7"/>
+    <path d="M344 670 V699 H141 V720"/>
+    <path d="M344 670 V699 H352 V720"/>
+    <path d="M141 793 V813"/>
+    <path d="M141 867 V887"/>
+    <path d="M141 941 V961"/>
+    <path d="M352 793 V813"/>
+    <path d="M352 867 V887"/>
+    <path d="M352 941 V961"/>
+    <path d="M352 999 V1048 H279 V1067"/>
+  </g>
+  <g>
+    <rect x="100" y="52" width="260" height="36" rx="7"/>
+    <text x="230" y="75">API Server 创建 Pod 并分配 UID</text>
+  </g>
+  <g>
+    <rect x="100" y="105" width="260" height="36" rx="7"/>
+    <text x="230" y="128">调度器选择节点并绑定 Pod</text>
+  </g>
+  <g>
+    <rect x="100" y="158" width="260" height="36" rx="7"/>
+    <text x="230" y="181">kubelet 准备卷、网络和镜像</text>
+  </g>
+  <g>
+    <rect x="100" y="211" width="260" height="36" rx="7"/>
+    <text x="230" y="234">依次运行普通 Init 容器（如有）</text>
+  </g>
+  <g class="active">
+    <rect x="150" y="299" width="160" height="36" rx="7"/>
+    <text x="230" y="322">应用容器启动</text>
+  </g>
+  <g class="active">
+    <rect x="95" y="356" width="270" height="36" rx="7"/>
+    <text x="230" y="379">kubelet 定期执行 HTTP 就绪检查</text>
+  </g>
+  <g>
+    <rect x="23" y="454" width="126" height="40" rx="7"/>
+    <text x="86" y="479">Ready = False</text>
+  </g>
+  <g class="active">
+    <rect x="311" y="454" width="126" height="40" rx="7"/>
+    <text x="374" y="479">Ready = True</text>
+  </g>
+  <g class="active">
+    <rect x="69" y="524" width="322" height="36" rx="7"/>
+    <text x="230" y="547">更新转发规则，可接收新连接</text>
+  </g>
+  <g>
+    <rect x="18" y="632" width="196" height="38" rx="7"/>
+    <text x="116" y="656">Succeeded 或 Failed</text>
+  </g>
+  <g class="closing">
+    <rect x="246" y="632" width="196" height="38" rx="7"/>
+    <text x="344" y="656">API Server 标记删除</text>
+  </g>
+  <g>
+    <rect x="52" y="755" width="178" height="38" rx="7"/>
+    <text x="141" y="779">更新 EndpointSlice</text>
+  </g>
+  <g>
+    <rect x="52" y="813" width="178" height="54" rx="7"/>
+    <text x="141" y="835">terminating = true</text>
+    <text x="141" y="855">ready = false</text>
+  </g>
+  <g>
+    <rect x="52" y="887" width="178" height="54" rx="7"/>
+    <text x="141" y="919">节点更新转发规则</text>
+  </g>
+  <g>
+    <rect x="52" y="961" width="178" height="38" rx="7"/>
+    <text x="141" y="985">停止分配常规新连接</text>
+  </g>
+  <g class="closing">
+    <rect x="263" y="755" width="178" height="38" rx="7"/>
+    <text x="352" y="779">执行 preStop（如有）</text>
+  </g>
+  <g class="closing">
+    <rect x="263" y="813" width="178" height="54" rx="7"/>
+    <text x="352" y="835">发送停止信号</text>
+    <text x="352" y="855">通常为 SIGTERM</text>
+  </g>
+  <g class="closing">
+    <rect x="263" y="887" width="178" height="54" rx="7"/>
+    <text x="352" y="909">等待进程退出</text>
+    <text x="352" y="929">超时发送 SIGKILL</text>
+  </g>
+  <g class="closing">
+    <rect x="263" y="961" width="178" height="38" rx="7"/>
+    <text x="352" y="985">kubelet 上报终态</text>
+  </g>
+  <g>
+    <rect x="144" y="1067" width="172" height="38" rx="7"/>
+    <text x="230" y="1091">移除 Pod 对象</text>
+  </g>
+  <g class="labels">
+    <text x="388" y="322">按策略重启</text>
+    <rect x="25" y="415" width="122" height="20" fill="#0e2326"/>
+    <text x="86" y="430">预热中，返回 503</text>
+    <text x="230" y="457">检查通过，返回 200</text>
+    <text x="230" y="504">连续失败达阈值</text>
+    <rect x="44" y="592" width="144" height="20" fill="#0d1722"/>
+    <text x="116" y="607">全部退出，不再重启</text>
+    <rect x="294.5" y="592" width="99" height="20" fill="#0d1722"/>
+    <text x="344" y="607">收到删除请求</text>
+    <text x="75" y="704">删除或回收</text>
+    <rect x="196" y="689" width="80" height="20" fill="#0d1722"/>
+    <text x="236" y="704">并行处理</text>
+    <rect x="304" y="1021" width="96" height="20" fill="#0d1722"/>
+    <text x="352" y="1036">满足删除条件</text>
+  </g>
+</svg>
