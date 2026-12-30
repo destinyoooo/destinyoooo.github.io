@@ -1,5 +1,5 @@
 ---
-title: Kubernetes 核心组件如何分工？
+title: Kubernetes 核心组件介绍
 description: Kubernetes 控制面、节点组件和常用插件各自负责什么？为什么调度器和 kubelet 不用直接通信，kubelet 却要直接调用容器运行时？
 date: 2026-12-30
 published: 2026-12-30T14:54:18+08:00
